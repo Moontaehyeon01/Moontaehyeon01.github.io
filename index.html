@@ -73,6 +73,8 @@
   .b1 { background: linear-gradient(120deg, #1d2b64, #3b5bfd 60%, #6a8bff); }
   .b2 { background: linear-gradient(120deg, #0f5132, #1f9d6b 60%, #5bd19a); }
   .b3 { background: linear-gradient(120deg, #4a1d64, #8b3bfd 60%, #c08bff); }
+  .b4 { background: linear-gradient(120deg, #0b1d17, #0e6b4a 60%, #19b37a); }
+  .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 16px; }
   .project .body { padding: 26px 30px 30px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
   .meta b { color: var(--text); font-weight: 600; }
@@ -153,7 +155,8 @@
         <span class="tag">SQLAlchemy</span><span class="tag">Socket.IO</span></div></div>
       <div class="skill"><h3>Infra / Frontend</h3><div class="tags">
         <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">AWS EC2 · S3</span>
-        <span class="tag">FFmpeg</span><span class="tag">React Native</span><span class="tag">TypeScript</span></div></div>
+        <span class="tag">FFmpeg</span><span class="tag">React Native</span><span class="tag">TypeScript</span>
+        <span class="tag">JavaScript</span><span class="tag">Node.js · Express</span></div></div>
     </div>
   </div>
 </section>
@@ -161,7 +164,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>프로젝트</h2>
-    <p class="sub">팀 프로젝트에서 제가 맡은 부분과 결과를 중심으로 정리했습니다.</p>
+    <p class="sub">제가 맡은 부분과 결과를 중심으로 정리했습니다.</p>
 
     <!-- 1. 자비서 -->
     <article class="project">
@@ -254,7 +257,47 @@
       </div>
     </article>
 
-    <!-- 3. If_Project -->
+    <!-- 3. Chzzk 멀티뷰 Hub -->
+    <article class="project">
+      <div class="banner b4">
+        <div class="kind">개인 프로젝트 · KDT2604 MyWeb</div>
+        <h3>Chzzk 멀티뷰 Hub</h3>
+        <p>치지직 스트리머를 팔로우해 두고, 보고 싶은 라이브를 최대 6개까지 한 화면에서 동시에 보는 웹 앱.</p>
+      </div>
+      <div class="body">
+        <div>
+          <div class="meta"><span><b>기간</b> 2026.05</span><span><b>인원</b> 1명</span><span><b>담당</b> 기획 · UI 설계 · 프론트엔드 · 프록시 서버</span></div>
+          <p class="desc">화면 흐름도와 스토리보드부터 직접 그리고, 팔로우 · 멀티뷰 · 팝업 플레이어 세 화면을 HTML · CSS · JavaScript 로 만들었습니다. 브라우저에서 막히는 치지직 API 호출은 Express 프록시 서버로 풀었습니다.</p>
+          <div class="pipeline">스트리머 검색 · 등록 → Express 프록시 → 치지직 API (라이브 상세) → m3u8 주소 → hls.js 로 동시 재생 → 30초마다 시청자 수만 갱신</div>
+          <h4>내가 한 일</h4>
+          <ul class="role">
+            <li>팔로우 화면: 이름 · 채널 ID 검색 후 등록, 썸네일 · 제목 · 카테고리 · 시청자 수 · 방송 시간 카드, 30초 자동 갱신</li>
+            <li>멀티뷰: 방송 중인 채널만 골라 최대 6개 동시 재생 (hls.js), 선택을 풀면 플레이어 즉시 정리</li>
+            <li>갱신할 때 재생 중인 영상은 끊지 않고 시청자 수 · 제목만 새로 받아 오기</li>
+            <li>팝업 플레이어: 고른 방송을 새 창에 균등 분할, 채널별 채팅 창 열기, 닫을 때 영상 · 채팅 창 함께 정리</li>
+            <li>여러 채널 상태를 <code>Promise.all</code> 로 한꺼번에 조회, 네이버 로그인 사용자별 팔로우 목록 저장</li>
+            <li>Node.js · Express 프록시로 CORS 회피, API 키는 서버 쪽 환경 변수로 분리</li>
+          </ul>
+          <h4>기술</h4>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js · Express</span><span class="tag">hls.js</span><span class="tag">치지직 API</span><span class="tag">네이버 로그인 API</span></div>
+        </div>
+        <div>
+          <img class="shot" src="img/chzzk-multiview.jpg" alt="Chzzk 멀티뷰 Hub 멀티뷰 화면: 라이브 방송 4개를 2×2 그리드로 동시 재생" loading="lazy" width="960" height="733">
+          <h4>특징</h4>
+          <div class="metrics">
+            <div class="metric"><div class="v">최대 6채널 동시 시청</div><div class="k">체크박스로 고르면 바로 그리드에 추가 · 제거</div></div>
+            <div class="metric"><div class="v">30초 자동 갱신</div><div class="k">영상은 그대로 두고 방송 정보만 새로고침</div></div>
+            <div class="metric"><div class="v">팝업 플레이어 + 채팅</div><div class="k">방송만 따로 띄워 크게 보기</div></div>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://github.com/Moontaehyeon01/chzzk-multiview-hub" target="_blank" rel="noopener">저장소</a>
+            <a class="btn" href="https://github.com/Moontaehyeon01/chzzk-multiview-hub/blob/main/doc/%EC%B9%98%EC%A7%80%EC%A7%81_%EB%A9%80%ED%8B%B0%EB%B7%B0_%ED%97%88%EB%B8%8C_UI%EC%84%A4%EA%B3%84%EB%AC%B8%EC%84%9C_%EC%A0%9C%EC%B6%9C%EC%9A%A9.pdf" target="_blank" rel="noopener">UI 설계 문서</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. If_Project -->
     <article class="project">
       <div class="banner b3">
         <div class="kind">팀 프로젝트</div>
