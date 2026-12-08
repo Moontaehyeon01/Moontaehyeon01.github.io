@@ -75,6 +75,10 @@
   .b3 { background: linear-gradient(120deg, #4a1d64, #8b3bfd 60%, #c08bff); }
   .b4 { background: linear-gradient(120deg, #0b1d17, #0e6b4a 60%, #19b37a); }
   .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 16px; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; aspect-ratio: 645 / 1113; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid var(--line); }
+  .shots figcaption { font-size: 12px; color: var(--muted, #6b7280); text-align: center; margin-top: 4px; }
   .project .body { padding: 26px 30px 30px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; }
   .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
   .meta b { color: var(--text); font-weight: 600; }
@@ -192,6 +196,7 @@
           <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">openWakeWord</span><span class="tag">ONNX</span><span class="tag">onnxruntime-web</span><span class="tag">OpenAI STT/TTS</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL · pgvector</span><span class="tag">Docker</span><span class="tag">AWS EC2</span></div>
         </div>
         <div>
+          <a href="https://raw.githubusercontent.com/Mook-Industries/JARVISEO/main/docs/system-architecture/JARVISEO-system-architecture.png" target="_blank" rel="noopener"><img class="shot" src="https://raw.githubusercontent.com/Mook-Industries/JARVISEO/main/docs/system-architecture/JARVISEO-system-architecture.png" alt="자비서 시스템 구조: 착용형 안경의 카메라·마이크 입력을 LangGraph가 호출어·STT·지시 대상 검출·성분 분석·기억 검색·VLM 응답·TTS로 이어 처리" loading="lazy" width="3600" height="2187"></a>
           <h4>결과</h4>
           <div class="metrics">
             <div class="metric"><div class="v">FRR 100% → 5.6%</div><div class="k">조용한 곳 호출어 놓침 (기성 hey_jarvis 대비, 커스텀 6회차)</div></div>
@@ -240,6 +245,12 @@
           <div class="tags"><span class="tag">FastAPI</span><span class="tag">Celery</span><span class="tag">Redis</span><span class="tag">PostgreSQL</span><span class="tag">LangGraph</span><span class="tag">Gemini Vision</span><span class="tag">OpenAI</span><span class="tag">FFmpeg</span><span class="tag">AWS S3 · EC2</span><span class="tag">React Native · Expo</span></div>
         </div>
         <div>
+          <div class="shots">
+            <figure><img src="https://raw.githubusercontent.com/QuestismTeam/GoodDeedQuest/dev/docs/images/home.jpg" alt="선행퀘스트 홈 화면: 오늘의 추천 퀘스트와 진행 현황" loading="lazy" width="645" height="1290"><figcaption>홈</figcaption></figure>
+            <figure><img src="https://raw.githubusercontent.com/QuestismTeam/GoodDeedQuest/dev/docs/images/shorts-select.jpg" alt="숏폼에 넣을 인증 사진과 영상 고르기" loading="lazy" width="645" height="1113"><figcaption>사진 고르기</figcaption></figure>
+            <figure><img src="https://raw.githubusercontent.com/QuestismTeam/GoodDeedQuest/dev/docs/images/shorts-caption.jpg" alt="AI가 쓴 자막 확인·수정" loading="lazy" width="645" height="1113"><figcaption>AI 자막</figcaption></figure>
+            <figure><img src="https://raw.githubusercontent.com/QuestismTeam/GoodDeedQuest/dev/docs/images/shorts-done.jpg" alt="완성된 숏폼 재생 화면" loading="lazy" width="645" height="1113"><figcaption>완성</figcaption></figure>
+          </div>
           <h4>팀 결과</h4>
           <div class="metrics">
             <div class="metric"><div class="v">사진 → 숏폼 자동 생성</div><div class="k">사진 선택 · AI 자막 · BGM 선택 · 렌더 · 재생까지 앱에서 한 번에</div></div>
