@@ -60,6 +60,14 @@
   .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
   .skill h3 { font-size: 15px; margin-bottom: 12px; }
+  .proj-nav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
+  .proj-nav a { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); transition: border-color .15s, transform .15s; }
+  .proj-nav a:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .proj-nav .n { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .proj-nav .t { font-size: 15px; font-weight: 700; }
+  .proj-nav .s { font-size: 12px; color: var(--muted); }
+  article.project { scroll-margin-top: 76px; }
+  @media (max-width: 720px) { .proj-nav { grid-template-columns: repeat(2, 1fr); } }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
 
@@ -175,9 +183,15 @@
   <div class="wrap">
     <h2>프로젝트</h2>
     <p class="sub">제가 맡은 부분과 결과를 중심으로 정리했습니다.</p>
+    <div class="proj-nav" role="navigation" aria-label="프로젝트 바로가기">
+      <a href="#p-jarviseo"><span class="n">01</span><span class="t">자비서 (JARVISEO)</span><span class="s">최종 프로젝트 · 팀</span></a>
+      <a href="#p-gdq"><span class="n">02</span><span class="t">선행퀘스트</span><span class="s">중간 프로젝트 · 팀</span></a>
+      <a href="#p-chzzk"><span class="n">03</span><span class="t">Chzzk 멀티뷰 Hub</span><span class="s">개인 프로젝트</span></a>
+      <a href="#p-interpreter"><span class="n">04</span><span class="t">AI 실시간 통역</span><span class="s">팀 프로젝트</span></a>
+    </div>
 
     <!-- 1. 자비서 -->
-    <article class="project">
+    <article class="project" id="p-jarviseo">
       <div class="banner b1">
         <div class="kind">최종 프로젝트 · 팀 무크 인더스트리</div>
         <h3>자비서 (JARVISEO)</h3>
@@ -228,7 +242,7 @@
     </article>
 
     <!-- 2. 선행퀘스트 -->
-    <article class="project">
+    <article class="project" id="p-gdq">
       <div class="banner b2">
         <div class="kind">중간 프로젝트 · 팀 퀘스트 지상주의</div>
         <h3>선행퀘스트 (Good Deed Quest)</h3>
@@ -275,7 +289,7 @@
     </article>
 
     <!-- 3. Chzzk 멀티뷰 Hub -->
-    <article class="project">
+    <article class="project" id="p-chzzk">
       <div class="banner b4">
         <div class="kind">개인 프로젝트 · KDT2604 MyWeb</div>
         <h3>Chzzk 멀티뷰 Hub</h3>
@@ -315,7 +329,7 @@
     </article>
 
     <!-- 4. If_Project -->
-    <article class="project">
+    <article class="project" id="p-interpreter">
       <div class="banner b3">
         <div class="kind">팀 프로젝트</div>
         <h3>AI 실시간 통역 &amp; 회의 어시스턴트</h3>
