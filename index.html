@@ -91,6 +91,12 @@
   .metric { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg); }
   .metric .v { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
   .metric .k { font-size: 13px; color: var(--muted); }
+  .metrics.grid2 { grid-template-columns: 1fr 1fr; margin-bottom: 4px; }
+  @media (max-width: 640px) { .metrics.grid2 { grid-template-columns: 1fr; } }
+  .shots2 { display: grid; gap: 12px; margin-bottom: 16px; }
+  .shots2 figure { margin: 0; }
+  .shots2 img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .shots2 figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
   .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
   .links .btn { font-size: 14px; padding: 8px 14px; }
   .pipeline { font-size: 13px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line);
@@ -328,16 +334,20 @@
             <li>번역 결과를 Edge-TTS 로 읽어 주기 (이후 제거), VB-CABLE 가상 오디오 입력 설정 방법 추가</li>
             <li>번역 방향 고르기 (한국어 ↔ 영어 등) 화면 · 서버 연동</li>
           </ul>
-          <h4>기술</h4>
-          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Socket.IO</span><span class="tag">Faster-Whisper</span><span class="tag">Silero VAD</span><span class="tag">WhisperX</span><span class="tag">Pyannote</span><span class="tag">KoBART</span><span class="tag">SQLite</span></div>
-        </div>
-        <div>
           <h4>특징</h4>
-          <div class="metrics">
+          <div class="metrics grid2">
             <div class="metric"><div class="v">실시간 통역</div><div class="k">VAD 로 말소리만 골라 바로 받아쓰고 번역</div></div>
             <div class="metric"><div class="v">화자 분리</div><div class="k">회의 녹음을 Speaker A · B 로 나눠 타임스탬프와 함께</div></div>
             <div class="metric"><div class="v">긴 회의 요약</div><div class="k">Map-Reduce 방식으로 10분 넘는 회의도 요약</div></div>
             <div class="metric"><div class="v">저사양 GPU · CPU</div><div class="k">VRAM 2~4GB 에서도 구동</div></div>
+          </div>
+          <h4>기술</h4>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Socket.IO</span><span class="tag">Faster-Whisper</span><span class="tag">Silero VAD</span><span class="tag">WhisperX</span><span class="tag">Pyannote</span><span class="tag">KoBART</span><span class="tag">SQLite</span></div>
+        </div>
+        <div>
+          <div class="shots2">
+            <figure><img src="img/interpreter-speakers.jpg" alt="AI 실시간 통역 화자 분리: 영상 속 대화를 받아써 SPEAKER별로 나누고 번역을 나란히 표시" loading="lazy" width="720" height="422"><figcaption>화자 분리 · 실시간 통역</figcaption></figure>
+            <figure><img src="img/interpreter-summary.jpg" alt="AI 실시간 통역 요약: 강의 영상을 들으며 번역한 내용을 KoBART로 요약해 별도 창에 표시" loading="lazy" width="745" height="382"><figcaption>번역 요약</figcaption></figure>
           </div>
           <div class="links">
             <a class="btn" href="https://github.com/201930425/If_Project" target="_blank" rel="noopener">저장소</a>
